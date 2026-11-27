@@ -1,0 +1,9 @@
+# Lo que NUNCA se sube al repositorio público (queda solo en la compu y en OneDrive)
+tests/
+programita-google/
+*.md
+*.gs
+*.json
+*.bak
+borrador/
+capturas/

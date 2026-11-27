@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F6E56">
+<title>Mis tareas</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icono-192.png">
+<link rel="apple-touch-icon" href="icono-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="barra"><h1 id="titulo">Hoy</h1></header>
+<div id="fija" class="fija" hidden role="alert"></div>
+<main id="vista" aria-live="polite"></main>
+<nav class="nav" aria-label="Secciones">
+  <button data-acc="ir" data-v="hoy"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>Hoy</button>
+  <button data-acc="ir" data-v="pendientes"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 12.5l3 3 5.5-6.5"/></svg>Pendientes</button>
+  <button data-acc="ir" data-v="agenda"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Agenda</button>
+  <button data-acc="ir" data-v="mas"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Más</button>
+</nav>
+<div id="fondo" class="fondo" hidden data-acc="cerrar"></div>
+<section id="hoja" class="hoja" hidden role="dialog" aria-modal="true"></section>
+<div id="aviso" class="aviso" hidden role="status"></div>
+<input type="file" id="archivo" accept="application/json,.json" hidden>
+<script>window.APP_VERSION = 'v2';</script>
+<script src="nucleo.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

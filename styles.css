@@ -1,0 +1,96 @@
+/* Mis tareas · estilos. Pensado primero para el celular (una mano). */
+:root{
+  --verde:#0F6E56; --verde-claro:#E1F5EE; --verde-osc:#085041;
+  --fondo:#F2F5F3; --tarjeta:#fff; --texto:#1c1c1a; --tenue:#55544f; --linea:#dcdfdb;
+  --rojo:#A32D2D; --ambar:#7a4708; --ambar-claro:#FAEEDA;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--fondo);color:var(--texto);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.barra{position:sticky;top:0;z-index:5;background:var(--verde);color:#fff;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px}
+.barra h1{margin:0;font-size:20px;font-weight:600}
+.fija{position:sticky;top:46px;z-index:5;background:#FCEBEB;color:var(--rojo);border-bottom:2px solid var(--rojo);padding:10px 14px;font-size:15px}
+.fija .btn{margin-left:6px}
+main{max-width:640px;margin:0 auto;padding:12px}
+.tenue{color:var(--tenue);font-size:14px}
+.chico{font-size:14px}
+.ayuda{margin:0 4px 10px;color:var(--tenue);font-size:14px}
+h2{font-size:15px;margin:18px 4px 6px;color:var(--verde-osc);display:flex;justify-content:space-between;align-items:center;gap:8px}
+h2 .tenue{font-weight:400}
+.resumen{margin:0 4px 8px;font-size:15px}
+.tarjeta{background:var(--tarjeta);border:1px solid var(--linea);border-radius:12px;padding:12px;margin-bottom:10px}
+.cabecera{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.lista{background:var(--tarjeta);border:1px solid var(--linea);border-radius:12px;overflow:hidden;margin-bottom:10px}
+.fila{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--linea);min-height:56px}
+.fila:last-child{border-bottom:0}
+.fila .cuerpo{flex:1;min-width:0;min-height:44px;background:none;border:0;padding:0;text-align:left}
+.fila .cuerpo .t{display:block;overflow-wrap:anywhere}
+.fila .cuerpo .s{display:block;font-size:14px;color:var(--tenue)}
+/* el círculo se ve de 34 px pero se puede tocar en 48 px */
+.tilde{position:relative;flex:none;width:34px;height:34px;border-radius:50%;border:2px solid var(--verde);background:#fff;padding:0}
+.tilde::before{content:"";position:absolute;inset:-8px}
+.tilde.hecha{background:var(--verde)}
+.tilde.hecha::after{content:"✓";color:#fff;font-weight:700}
+.hora{flex:none;width:58px;font-weight:600;font-size:15px}
+.hora.chiquita{font-size:13px;font-weight:500;line-height:1.2}
+.btn{min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid #b9c2bd;background:#fff;font-size:15px}
+.btn.chico{padding:6px 12px;font-size:14px}
+.btn.prim{background:var(--verde);border-color:var(--verde);color:#fff}
+.btn.peligro{color:var(--rojo);border-color:#e0a9a9}
+.btn.ancho{width:100%}
+.enlace{background:none;border:0;color:var(--verde-osc);text-decoration:underline;min-height:44px;padding:4px 6px;font-size:15px}
+.botones{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.dos{display:flex;gap:8px;margin-top:10px}
+.dos .btn{flex:1}
+.etq{display:inline-block;font-size:13px;padding:1px 7px;border-radius:6px;background:#eceee9;color:var(--tenue)}
+.atraso{color:var(--rojo);font-weight:600}
+input[type=text],input[type=tel],input[type=url],input[type=password],input[type=date],input[type=time],input[type=number],select,textarea{width:100%;min-height:44px;padding:8px 10px;border:1px solid #b9c2bd;border-radius:10px;background:#fff}
+textarea{min-height:70px}
+label{display:block;font-size:14px;color:var(--tenue);margin:10px 0 4px}
+.casilla{display:flex;gap:10px;align-items:center;color:var(--texto);min-height:44px}
+.casilla input{width:24px;height:24px;flex:none}
+.rapido input{font-size:17px;border-color:var(--verde)}
+.previa{margin-top:8px;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{min-height:40px;padding:4px 14px;border-radius:20px;border:1px solid #b9c2bd;background:#fff;font-size:15px}
+.chip.on{background:var(--verde-claro);border-color:var(--verde);color:var(--verde-osc);font-weight:600}
+.seg{display:flex;gap:4px;background:#e6e9e5;border-radius:12px;padding:4px;margin-bottom:8px}
+.seg button{flex:1;min-height:48px;border:0;border-radius:9px;background:none;font-size:14px;padding:4px 2px}
+.seg button.on{background:#fff;font-weight:600;color:var(--verde-osc)}
+.seg .n{display:block;font-size:13px;color:var(--tenue);font-weight:400}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;background:#fff;border-top:1px solid var(--linea);padding-bottom:env(safe-area-inset-bottom,0px)}
+.nav button{flex:1;min-height:62px;border:0;background:none;font-size:13px;color:var(--tenue);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.nav .ico{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nav button.on{color:var(--verde);font-weight:600}
+.alerta{border-left:4px solid var(--ambar);background:var(--ambar-claro);border-radius:0}
+.alerta .t{color:var(--ambar)}
+.renglon{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #eedcbc;font-size:15px}
+.renglon .cuerpo{flex:1;min-width:0;overflow-wrap:anywhere}
+.pregunta{border:1px dashed #9aa59f;background:#fbfcfa}
+.vacio{padding:14px;color:var(--tenue);font-size:15px;text-align:center}
+.oculto .t{color:var(--tenue)}
+.dia{font-size:15px;font-weight:600;margin:14px 4px 6px;color:var(--tenue)}
+.dia.hoy{color:var(--verde-osc)}
+.pie{margin:18px 4px 0;color:var(--tenue);font-size:14px}
+.pie div{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.menu .fila .cuerpo .t{font-weight:500}
+.pasos{padding-left:22px;margin:8px 0 0;font-size:15px}
+.pasos li{margin-bottom:8px}
+details summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
+.fondo{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:10}
+.hoja{position:fixed;left:0;right:0;bottom:0;z-index:11;max-height:88vh;overflow:auto;background:#fff;border-radius:16px 16px 0 0;padding:16px 16px calc(24px + env(safe-area-inset-bottom,0px));max-width:640px;margin:0 auto}
+.hoja h3{margin:0 0 6px;font-size:18px}
+.aviso{position:fixed;left:12px;right:12px;bottom:calc(74px + env(safe-area-inset-bottom,0px));z-index:12;max-width:600px;margin:0 auto;background:#222;color:#fff;border-radius:10px;padding:8px 8px 8px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:15px}
+.aviso button{background:none;border:0;color:#9fe1cb;font-weight:700;min-height:44px;min-width:44px;padding:0 10px}
+.regla{padding:12px;border-bottom:1px solid var(--linea)}
+.regla:last-child{border-bottom:0}
+.palabra{display:inline-flex;align-items:center;gap:2px;font-size:14px;padding:2px 2px 2px 10px;border-radius:16px;background:var(--verde-claro);color:var(--verde-osc);margin:6px 4px 0 0}
+.palabra button{border:0;background:none;min-width:36px;min-height:36px;color:var(--verde-osc);font-size:18px}
+.fila-input{display:flex;gap:6px;margin-top:6px;align-items:center}
+.fila-input input,.fila-input select{flex:1;min-width:0}
+.cargando{opacity:.6}
+@media (min-width:700px){ main{padding:20px} }
